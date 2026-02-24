@@ -1,0 +1,311 @@
+@import url("https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600&display=swap");
+
+/* GLOBAL RESET */
+* {
+  font-family: "Oswald", sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fafafa;
+  color: #222;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* VARIABLES */
+:root {
+  --primary: #111;
+  --accent: #6c63ff;
+  --light-bg: #f9fbf2;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 20px 45px rgba(0, 0, 0, 0.15);
+  --radius: 16px;
+}
+
+/********************** NAVBAR **************************/
+
+nav {
+  display: flex;
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 20px;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+nav::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #ddd;
+}
+
+nav .logo {
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+nav .navLinks {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+nav .links {
+  display: flex;
+  gap: 25px;
+}
+
+nav .links a {
+  text-decoration: none;
+  color: #555;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+nav .links a:hover {
+  color: var(--accent);
+}
+
+/********************** PREMIUM BUTTON **************************/
+
+button {
+  padding: 10px 28px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(135deg, #111, #444);
+  color: white;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  background: linear-gradient(
+    135deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  top: -100%;
+  left: -10%;
+  transition: 0.5s;
+}
+
+button:hover::before {
+  top: 100%;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+/********************** HERO SECTION **************************/
+
+.heroSection {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: url(/background.svg);
+  background-size: cover;
+  padding: 40px 20px;
+  animation: fadeUp 0.8s ease;
+}
+
+.heroSection .container {
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.heroSection .title {
+  font-size: clamp(3rem, 6vw, 7rem);
+  font-weight: 200;
+  line-height: 1.1;
+}
+
+/********************** GLASS CARDS **************************/
+
+.card {
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-soft);
+  transition: all 0.35s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-hover);
+}
+
+.card img {
+  width: 100%;
+  transition: transform 0.6s ease;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+/********************** MENU **************************/
+
+.menu {
+  padding: 80px 20px;
+  animation: fadeUp 0.8s ease;
+}
+
+.menu .container {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.menu .dishes_container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.menu .card img {
+  height: 320px;
+  object-fit: cover;
+}
+
+.menu .card h3 {
+  padding: 15px;
+  font-weight: 400;
+}
+
+/********************** ABOUT / SECTIONS **************************/
+
+.about,
+.qualities,
+.who_are_we {
+  padding: 80px 20px;
+  animation: fadeUp 0.8s ease;
+}
+
+/********************** RESERVATION **************************/
+
+.reservation {
+  padding: 80px 20px;
+  background: var(--light-bg);
+  animation: fadeUp 0.8s ease;
+}
+
+.reservation .container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  gap: 50px;
+  align-items: center;
+}
+
+.reservation_form_box {
+  background: white;
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  max-width: 420px;
+}
+
+.reservation_form_box h1 {
+  font-weight: 300;
+  margin-bottom: 10px;
+}
+
+.reservation_form_box p {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  margin-bottom: 18px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+  outline: none;
+}
+
+/********************** FOOTER **************************/
+
+footer {
+  background: white;
+  padding: 40px 20px;
+  text-align: center;
+  color: #777;
+}
+
+/********************** ANIMATIONS **************************/
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/********************** DARK MODE (OPTIONAL) **************************/
+
+body.dark {
+  background: #0f0f0f;
+  color: white;
+}
+
+body.dark .card {
+  background: rgba(30, 30, 30, 0.7);
+  color: white;
+}
+
+body.dark nav {
+  background: rgba(20, 20, 20, 0.7);
+}
+
+/********************** RESPONSIVE **************************/
+
+@media (max-width: 768px) {
+  nav .navLinks {
+    gap: 15px;
+  }
+
+  .reservation .container {
+    flex-direction: column;
+  }
+}
